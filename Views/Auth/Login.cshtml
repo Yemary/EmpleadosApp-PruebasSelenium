@@ -1,0 +1,29 @@
+﻿@model EmpleadosApp.Models.LoginViewModel
+@{
+}
+
+<h2>App Empleados</h2>
+<h3>Inicio de Sesión</h3>
+<br />
+
+@if (ViewData["Error"] != null)
+{
+    <span style="color:red;">@ViewData["Error"]</span>
+    <br />
+    <br />
+}
+
+<form asp-action="Login" id="formLogin">
+    <label for="NombreUsuario">Usuario:</label>
+    <br />
+    <input asp-for="NombreUsuario" type="text" id="NombreUsuario" />
+    <br /><br />
+
+    <label for="Password">Contraseña:</label>
+    <br />
+    <input asp-for="Password" type="password" id="Password" />
+    <br /><br />
+
+    <input type="submit" id="btnIngresar" value="Ingresar" />
+    <button type="button" id="btnSalir" onclick="history.back();">Salir</button>
+</form>
